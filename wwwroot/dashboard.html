@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - API JWT Auth</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>Dashboard</h1>
+            <div class="header-actions">
+                <span id="userInfo" class="user-info">Carregando...</span>
+                <button onclick="logout()" class="btn-secondary">Sair</button>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Meus Dados</h3>
+                    <div id="userData" class="card-content">
+                        <p style="text-align: center; color: var(--text-light);">Carregando dados do usuário...</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Informações do Token</h3>
+                    <div id="tokenInfo" class="card-content">
+                        <p style="text-align: center; color: var(--text-light);">Carregando informações do token...</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Endpoints Protegidos</h3>
+                    <div class="card-content">
+                        <button onclick="testEndpoint('public')" class="btn-test">Testar Endpoint Público</button>
+                        <button onclick="testEndpoint('admin')" class="btn-test">Testar Endpoint Admin</button>
+                        <button onclick="testEndpoint('manager')" class="btn-test">Testar Endpoint Manager</button>
+                        <button onclick="testEndpoint('token-info')" class="btn-test">Ver Info do Token</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="response-card">
+                <h3>Resposta da API</h3>
+                <pre id="apiResponse" class="response-box">Aguardando requisição... Teste um endpoint acima para ver a resposta aqui.</pre>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>
+

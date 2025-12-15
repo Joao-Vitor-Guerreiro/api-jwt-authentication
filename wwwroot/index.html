@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API JWT Authentication - Login</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>API JWT Auth</h1>
+                <p>Autenticação Segura com JWT</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="showLogin()">Login</button>
+                <button class="tab-btn" onclick="showRegister()">Registrar</button>
+            </div>
+
+            <!-- Formulário de Login -->
+            <div id="loginForm" class="auth-form active">
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginEmail">Email ou Usuário</label>
+                        <input type="text" id="loginEmail" required placeholder="admin@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Senha</label>
+                        <input type="password" id="loginPassword" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn-primary">Entrar</button>
+                </form>
+                <div class="demo-credentials">
+                    <p><strong>Credenciais de Demo:</strong></p>
+                    <p>Email: admin@example.com</p>
+                    <p>Senha: Admin@123</p>
+                </div>
+            </div>
+
+            <!-- Formulário de Registro -->
+            <div id="registerForm" class="auth-form">
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="regUserName">Nome de Usuário</label>
+                        <input type="text" id="regUserName" required placeholder="usuario123">
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" required placeholder="usuario@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="regFullName">Nome Completo</label>
+                        <input type="text" id="regFullName" placeholder="Seu Nome">
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Senha</label>
+                        <input type="password" id="regPassword" required placeholder="Mínimo 8 caracteres">
+                        <small>Deve conter: maiúscula, minúscula, número e caractere especial</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="regConfirmPassword">Confirmar Senha</label>
+                        <input type="password" id="regConfirmPassword" required placeholder="Digite novamente">
+                    </div>
+                    <button type="submit" class="btn-primary">Registrar</button>
+                </form>
+            </div>
+
+            <div id="message" class="message"></div>
+        </div>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script>
+        // Teste se o script carregou e adiciona listeners alternativos
+        window.addEventListener('load', () => {
+            console.log('Página carregada completamente');
+            if (typeof handleLogin === 'undefined') {
+                console.error('ERRO: handleLogin não está definido!');
+                alert('Erro: JavaScript não carregou corretamente. Verifique o console (F12).');
+            } else {
+                console.log('handleLogin está disponível');
+                
+                // Adicionar listener alternativo no formulário de login
+                const loginForm = document.querySelector('#loginForm form');
+                if (loginForm) {
+                    loginForm.addEventListener('submit', function(e) {
+                        console.log('Evento submit capturado (listener alternativo)');
+                        handleLogin(e);
+                    });
+                }
+                
+                // Adicionar listener alternativo no formulário de registro
+                const registerForm = document.querySelector('#registerForm form');
+                if (registerForm) {
+                    registerForm.addEventListener('submit', function(e) {
+                        console.log('Evento submit capturado (listener alternativo)');
+                        handleRegister(e);
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
